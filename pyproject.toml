@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lenticulum"
+version = "0.1.0"
+description = "Python wrapper around Lenticulum.jl: diffusion models as relations, queried in any direction"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "juliacall>=0.9.20",
+    "juliapkg>=0.1.15",
+    "numpy>=1.22",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=7"]
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["lenticulum"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# --- pixi (https://pixi.sh) --------------------------------------------------
+# `pixi run test` sets up the whole environment, Python included; the Julia side
+# is installed on first import by juliapkg.
+
+[tool.pixi.project]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[tool.pixi.pypi-dependencies]
+lenticulum = { path = ".", editable = true }
+
+[tool.pixi.feature.dev.pypi-dependencies]
+pytest = "*"
+
+[tool.pixi.feature.docs.pypi-dependencies]
+mkdocs = ">=1.6"
+mkdocs-material = ">=9.5"
+
+[tool.pixi.environments]
+default = { solve-group = "prod" }
+dev = { features = ["dev"], solve-group = "dev" }
+docs = { features = ["docs"], solve-group = "dev" }
+
+[tool.pixi.tasks]
+test = "pytest"
+docs-serve = "mkdocs serve"
+docs-build = "mkdocs build --strict"
