@@ -1,6 +1,6 @@
 site_name: Lenticulum.py
 site_description: Python wrapper around Lenticulum.jl — diffusion models as relations, queried in any direction
-site_url: https://github.com/MathStruct/Lenticulum.py
+site_url: https://mathstruct.org/Lenticulum.py/
 repo_url: https://github.com/MathStruct/Lenticulum.py
 repo_name: MathStruct/Lenticulum.py
 theme:
