@@ -22,8 +22,10 @@ theme:
     - navigation.top
 markdown_extensions:
   - admonition
+  - attr_list
   - pymdownx.highlight
   - pymdownx.superfences
+  - pymdownx.tabbed
   - toc:
       permalink: true
 nav:
