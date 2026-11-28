@@ -25,16 +25,29 @@ Like the Julia library, Lenticulum is a research prototype; the Python layer is 
 thin one. If a function is missing here you can always fall through to the full
 Julia API through `lenticulum.julia()`.
 
+## Documentation
+
+[MkDocs](https://www.mkdocs.org) with the
+[Material](https://squidfunk.github.io/mkdocs-material/) theme, under `docs/`:
+`mkdocs serve` after `pip install -e .[docs]`, built with `--strict` in CI and
+published to GitHub Pages on every push to `main`.
+
 ## Installation
 
 ```sh
 pip install lenticulum
 ```
 
-Python ≥ 3.9. On the first import, `juliapkg` downloads a standalone Julia
+Python ≥ 3.10. On the first import, `juliapkg` downloads a standalone Julia
 (Licensed under the Julia license) and clones the pinned
 [Lenticulum.jl](https://github.com/MathStruct/Lenticulum.jl) packages; this takes
 a few minutes once. Subsequent imports load the cached environment.
+
+With [uv](https://docs.astral.sh/uv/): `uv add lenticulum`, or `uv sync && uv run
+pytest` in a checkout (the repository ships a committed `uv.lock`). With
+[pixi](https://pixi.sh): `pixi run test` or `pixi run docs-serve` — the
+`[tool.pixi]` section of `pyproject.toml` manages the whole environment, Python
+included.
 
 To develop against a local checkout of Lenticulum.jl, point `LENTICULUM_JL_PATH`
 at its root:
@@ -116,8 +129,9 @@ clamped field, and backpropagation is the implicit function theorem.
 ## Development
 
 ```sh
-pip install -e .[dev]
+pip install -e .[dev]        # or: uv sync, or: pixi run test
 pytest
+mkdocs serve                 # the documentation, live-previewed
 ```
 
 The tests run the same queries as the Julia suite's circle tests: both branches
